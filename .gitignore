@@ -5,3 +5,4 @@ __pycache__/
 # Data (raw/cleaned/exports) - too large for git, regenerate via scripts/
 data/
 exports/
+CHANGELOG.md
