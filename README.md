@@ -23,6 +23,9 @@ python scripts/02_rfm_segments.py
 python scripts/03_cohort_retention.py
 python scripts/04_churn_model.py
 
+# Run the test suite (hand-computed reference values)
+python tests/test_analytics.py
+
 # Launch the dashboard
 streamlit run app/app.py
 ```

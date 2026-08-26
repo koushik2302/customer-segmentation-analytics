@@ -21,6 +21,9 @@ st.title("📊 Customer Segmentation Analytics")
 st.caption("RFM segmentation, cohort retention, and churn risk — Olist Brazilian E-Commerce dataset")
 
 
+REQUIRED_EXPORTS = ["rfm_segments.csv", "cohort_matrix.csv", "churn_risk.csv"]
+
+
 @st.cache_data
 def load():
     rfm = pd.read_csv(os.path.join(EXPORTS, "rfm_segments.csv"))
@@ -29,7 +32,21 @@ def load():
     return rfm, cohort, churn
 
 
+missing = [f for f in REQUIRED_EXPORTS if not os.path.exists(os.path.join(EXPORTS, f))]
+if missing:
+    st.error(
+        f"Missing export file(s): {', '.join(missing)}. "
+        "Run the pipeline first: `python scripts/01_load_data.py`, then "
+        "`02_rfm_segments.py`, `03_cohort_retention.py`, `04_churn_model.py` "
+        "(see README Quick Start)."
+    )
+    st.stop()
+
 rfm, cohort, churn = load()
+
+if rfm.empty or cohort.empty or churn.empty:
+    st.error("One or more export files are empty — re-run the pipeline scripts (see README Quick Start).")
+    st.stop()
 
 # ------------------------------------------------------------------ KPI row
 
