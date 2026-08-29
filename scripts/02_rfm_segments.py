@@ -14,7 +14,7 @@ SEGMENT_MAP = {
     (4, 4): "Loyal Customers", (3, 5): "Loyal Customers", (3, 4): "Loyal Customers",
     (5, 3): "Potential Loyalists", (4, 3): "Potential Loyalists", (3, 3): "Potential Loyalists",
     (5, 2): "New Customers", (5, 1): "New Customers",
-    (4, 2): "Promising", (3, 2): "Promising",
+    (4, 2): "Promising", (3, 2): "Promising", (4, 1): "Promising",
     (2, 5): "At Risk", (2, 4): "At Risk", (1, 5): "At Risk", (1, 4): "At Risk",
     (2, 3): "Need Attention", (2, 2): "Need Attention", (3, 1): "Need Attention",
     (1, 3): "Hibernating", (1, 2): "Hibernating",

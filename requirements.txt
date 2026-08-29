@@ -1,6 +1,11 @@
-pandas
-numpy
-scikit-learn
-streamlit
-altair
-kaggle
+# Pinned with a lower bound (known-good versions) and an upper major-version
+# cap, so a breaking major release can't silently change results. Bump the
+# caps deliberately after testing against the suite in tests/.
+pandas>=2.0.3,<3.0
+numpy>=1.24.3,<2.0
+scikit-learn>=1.3.0,<2.0
+streamlit>=1.59.2,<2.0
+altair>=6.0,<7.0
+
+# Only needed for scripts/download_data.py (fetching the raw Olist Kaggle dataset).
+kaggle>=1.6,<2.0
